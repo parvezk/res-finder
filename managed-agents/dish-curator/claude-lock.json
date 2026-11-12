@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "resources": {
+    "./agents/dish-curator.md": {
+      "kind": "agent",
+      "id": "agent_01P3HRuADRueTzUiGaigPqKw",
+      "version": "1",
+      "hash": ""
+    },
+    "./environments/dish-curator-env.yml": {
+      "kind": "environment",
+      "id": "env_01AxJNC5ECB5TkJTj84dNqqY",
+      "hash": ""
+    }
+  }
+}

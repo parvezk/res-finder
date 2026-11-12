@@ -1,0 +1,134 @@
+[
+  {
+    "place": "Maz Mezcal",
+    "addressNote": "Yorkville, Upper East Side. Family-run since 1987.",
+    "signatureDishes": [
+      {
+        "name": "Shrimp Quesadilla",
+        "why": "Customer reviews call it a neighborhood favorite on the UES.",
+        "priceHint": null
+      },
+      {
+        "name": "Steak Fajitas",
+        "why": "Reviewers call them a must-order. Another review suggests getting them half chicken, half beef.",
+        "priceHint": null
+      },
+      {
+        "name": "Enchiladas de Mole",
+        "why": "Reviewers recommend them and repeatedly praise the mole.",
+        "priceHint": null
+      },
+      {
+        "name": "Guacamole and homemade chips",
+        "why": "The restaurant calls its homemade chips and salsas famous, and guests praise the creamy guacamole.",
+        "priceHint": null
+      }
+    ],
+    "vibeTags": [
+      "family-run",
+      "neighborhood staple",
+      "big mezcal and tequila list",
+      "lively",
+      "good for groups"
+    ],
+    "bestFor": "family dinners and group celebrations",
+    "sources": [
+      "https://maz-mezcal.menu-world.com/",
+      "https://restaurantguru.com/Maz-Mezcal-New-York",
+      "https://www.tripadvisor.com/Restaurant_Review-g60763-d423825-Reviews-Maz_Mezcal-New_York_City_New_York.html",
+      "https://www.yelp.com/biz/maz-mezcal-new-york?start=140"
+    ]
+  },
+  {
+    "place": "Toloache",
+    "addressNote": "166 E 82nd St (Toloache 82nd), a two-story space with a guacamole and ceviche bar.",
+    "signatureDishes": [
+      {
+        "name": "Black Truffle Quesadilla",
+        "why": "Several tips call it a must-have. One mentions a huitlacoche and truffle version.",
+        "priceHint": null
+      },
+      {
+        "name": "Guacamole (medium, with pomegranate and pineapple)",
+        "why": "Diners repeatedly praise the fruit guacamole and the trio of guacamoles.",
+        "priceHint": null
+      },
+      {
+        "name": "Short Rib Tacos",
+        "why": "Called a must in several tips. Diners say they'll make them on request even when they're off the menu.",
+        "priceHint": null
+      },
+      {
+        "name": "Pollo Toloache",
+        "why": "Several reviewers name it their favorite entrée.",
+        "priceHint": null
+      },
+      {
+        "name": "Birria Tacos",
+        "why": "Listed as a must-try dish. Diners say they come two to an order and are well filled.",
+        "priceHint": null
+      }
+    ],
+    "vibeTags": [
+      "candlelit",
+      "festive",
+      "tequila-focused",
+      "upscale Mexican",
+      "courtyard patio"
+    ],
+    "bestFor": "date night",
+    "sources": [
+      "https://www.opentable.com/r/toloache-upper-east-side-new-york",
+      "https://foursquare.com/v/toloache-82/4e972a527bebee95ad73a290",
+      "https://www.tripadvisor.com/Restaurant_Review-g60763-d3198370-Reviews-Toloache_Upper_East_Side-New_York_City_New_York.html",
+      "https://www.tripadvisor.com/ShowUserReviews-g60763-d3198370-r463039434-Toloache_Upper_East_Side-New_York_City_New_York.html",
+      "https://zippicks.com/toloache-82nd-new-york-10028/",
+      "https://www.yelp.com/biz/toloache-82nd-new-york"
+    ]
+  },
+  {
+    "place": "Tacombi",
+    "addressNote": "202 E 70th St, a high-ceilinged space that feels like a warehouse.",
+    "signatureDishes": [
+      {
+        "name": "Baja Crispy Fish Taco",
+        "why": "Beer-battered cod with poblano mayo. It is among the most-ordered items, and reviewers call it a favorite.",
+        "priceHint": null
+      },
+      {
+        "name": "Al Pastor Taco",
+        "why": "Pork roasted on a trompo, Mexico City style, and one of the most-ordered items. One diner ordered an extra.",
+        "priceHint": null
+      },
+      {
+        "name": "Birria Taco",
+        "why": "Brisket braised for 5 hours in the Jalisco style, served with consommé for dipping. Diners praise it.",
+        "priceHint": null
+      },
+      {
+        "name": "Carnitas Taco",
+        "why": "Crisped braised pork with orange habanero salsa and chicharrón. A reviewer called it a nice surprise.",
+        "priceHint": null
+      },
+      {
+        "name": "Guacamole con Totopos",
+        "why": "One of the most-ordered items, and reviewers call it amazing.",
+        "priceHint": null
+      }
+    ],
+    "vibeTags": [
+      "casual",
+      "loud",
+      "Mexican garage feel",
+      "fast service",
+      "good margaritas"
+    ],
+    "bestFor": "quick lunch or late tacos",
+    "sources": [
+      "https://www.tacombi.com/menu",
+      "https://www.yelp.com/biz/tacombi-upper-east-side-new-york-2",
+      "https://postmates.com/store/tacombi-ues/mdQtLflGSGyqnOkzNrZu0A",
+      "https://www.postcard.inc/places/tacombi-new-york-eOoE_yKnmVV"
+    ]
+  }
+]

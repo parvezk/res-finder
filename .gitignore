@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# curator batch script
+managed-agents/**/node_modules/
+managed-agents/**/out/
