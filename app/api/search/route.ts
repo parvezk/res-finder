@@ -16,13 +16,16 @@ export async function POST(req: Request) {
   const encoder = new TextEncoder();
   const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
   const writer = writable.getWriter();
-  const write = (text: string) => void writer.write(encoder.encode(text));
+  // If the browser has gone away the stream is already closed, so a failed write is ignored.
+  const write = (text: string) => void writer.write(encoder.encode(text)).catch(() => {});
   const status = (text: string) => write(`\n${JSON.stringify({ status: text })}\n`);
 
   const result = streamText({
     model: anthropic("claude-opus-5-5"),
     system: SYSTEM_PROMPT,
     prompt: query,
+    // Stop the model when the browser cancels the request.
+    abortSignal: req.signal,
     tools: {
       searchRestaurants: tool({
         description:
@@ -56,14 +59,21 @@ export async function POST(req: Request) {
 
   // The grid streams first. Then each card gets its dishes as one small data update.
   (async () => {
-    for await (const chunk of result.textStream) write(chunk);
-    status("Dish Curator is finding signature dishes…");
-    (await dishes).forEach((value, i) => {
-      const update = { surfaceId: "restaurants", path: `/items/${i}/dishes`, value };
-      write(`\n${JSON.stringify({ version: "v0.9", updateDataModel: update })}\n`);
-    });
-    status("");
-    await writer.close();
+    try {
+      for await (const chunk of result.textStream) write(chunk);
+      if (req.signal.aborted) return;
+      status("Dish Curator is finding signature dishes…");
+      (await dishes).forEach((value, i) => {
+        const update = { surfaceId: "restaurants", path: `/items/${i}/dishes`, value };
+        write(`\n${JSON.stringify({ version: "v0.9", updateDataModel: update })}\n`);
+      });
+      status("");
+    } catch (error) {
+      if (!req.signal.aborted) console.error("search stream", error);
+    } finally {
+      // Closing throws if the browser already cancelled the response.
+      await writer.close().catch(() => {});
+    }
   })();
   return new Response(readable);
 }
