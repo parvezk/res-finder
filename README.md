@@ -21,6 +21,7 @@ end of reply: no errors ──▶ done
 
  - The same MessageProcessor the browser uses, run on the server with no screen. It only needs @a2ui/web_core, which works in Node.
  - STRICT_VALIDATION is the key. By default the processor is lenient, so a card pointing at a missing child passes silently. Strict mode rejects a missing root, undefined child ids and unknown component types.
+ ```
 
  ## Dish layer
  ```
