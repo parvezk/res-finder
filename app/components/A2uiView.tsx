@@ -3,7 +3,7 @@
 // Must stay first: it has to run before Lit loads.
 import "@/lib/a2ui/quietLitDevWarning";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import {
   A2uiSurface,
@@ -28,10 +28,9 @@ export default function A2uiView({ messages }: { messages: A2uiMessage[] }) {
     [],
   );
   const [surfaces, setSurfaces] = useState<SurfaceModel<ReactCatalogComponent>[]>([]);
+  const applied = useRef(0); // how many messages the processor has taken so far
 
-  // Track surfaces and feed the messages in. Later this is where streamed chunks arrive.
-  // One effect, so the listeners are still attached when cleanup deletes the surfaces.
-  // Split in two, React's dev double-mount left a stale surface behind (duplicate key).
+  // Track surfaces. Cleanup deletes them while the listeners are still attached.
   useEffect(() => {
     const created = processor.onSurfaceCreated((s) =>
       setSurfaces((prev) => [...prev.filter((p) => p.id !== s.id), s]),
@@ -39,12 +38,26 @@ export default function A2uiView({ messages }: { messages: A2uiMessage[] }) {
     const deleted = processor.onSurfaceDeleted((id) =>
       setSurfaces((prev) => prev.filter((s) => s.id !== id)),
     );
-    processor.processMessages(messages);
     return () => {
       for (const id of [...processor.model.surfacesMap.keys()]) processor.model.deleteSurface(id);
+      applied.current = 0;
       created.unsubscribe();
       deleted.unsubscribe();
     };
+  }, [processor]);
+
+  // Streaming: apply only the messages that arrived since the last render.
+  useEffect(() => {
+    if (messages.length < applied.current) {
+      // The list shrank, so a new search started. Clear the old surfaces.
+      for (const id of [...processor.model.surfacesMap.keys()]) processor.model.deleteSurface(id);
+      applied.current = 0;
+    }
+    for (const message of messages.slice(applied.current)) {
+      const errors = processor.processMessagesWithErrors([message]);
+      if (errors.length) console.warn("A2UI rejected a message", errors);
+    }
+    applied.current = messages.length;
   }, [processor, messages]);
 
   return (

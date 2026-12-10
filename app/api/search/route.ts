@@ -1,0 +1,69 @@
+import { streamText, tool, stepCountIs } from "ai";
+import { anthropic } from "@ai-sdk/anthropic";
+import { z } from "zod";
+import { searchRestaurants } from "@/lib/search/places";
+import { SYSTEM_PROMPT } from "@/lib/a2ui/systemPrompt";
+import { createChecker } from "@/lib/a2ui/checker";
+import { dishCurator } from "@/lib/curator/dish-curator-agent";
+
+export const maxDuration = 120;
+
+export async function POST(req: Request) {
+  const { query } = (await req.json()) as { query: string };
+  let dishes: Promise<string[]> = Promise.resolve([]);
+
+  // Everything the browser receives goes through write(). A status is one extra JSON line.
+  const encoder = new TextEncoder();
+  const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
+  const writer = writable.getWriter();
+  const write = (text: string) => void writer.write(encoder.encode(text));
+  const status = (text: string) => write(`\n${JSON.stringify({ status: text })}\n`);
+
+  const result = streamText({
+    model: anthropic("claude-opus-5-5"),
+    system: SYSTEM_PROMPT,
+    prompt: query,
+    tools: {
+      searchRestaurants: tool({
+        description:
+          "Find real restaurants for a cuisine and area. Returns name, address, rating and price.",
+        inputSchema: z.object({
+          query: z.string().describe('Search text, e.g. "Korean restaurants in Midtown Manhattan"'),
+          limit: z.number().int().min(1).max(10).default(5),
+        }),
+        execute: async ({ query, limit }) => {
+          status("Searching Google Places…");
+          const found = await searchRestaurants(query, limit);
+          status(`Found ${found.length} places. Claude is composing the UI…`);
+          // Start the curator now. It works while Claude writes the grid.
+          dishes = dishCurator(found).catch((error) => (console.error("curator", error), []));
+          return found;
+        },
+      }),
+    },
+    // Step 1: Claude calls the tool. Step 2: Claude writes the A2UI messages.
+    stopWhen: stepCountIs(3),
+    onFinish: ({ text, totalUsage }) => {
+      console.log("usage", totalUsage);
+      const check = createChecker();
+      const problems = text
+        .split("\n")
+        .filter((l) => l.trim().startsWith("{"))
+        .flatMap(check);
+      if (problems.length) console.warn("A2UI problems", problems);
+    },
+  });
+
+  // The grid streams first. Then each card gets its dishes as one small data update.
+  (async () => {
+    for await (const chunk of result.textStream) write(chunk);
+    status("Dish Curator is finding signature dishes…");
+    (await dishes).forEach((value, i) => {
+      const update = { surfaceId: "restaurants", path: `/items/${i}/dishes`, value };
+      write(`\n${JSON.stringify({ version: "v0.9", updateDataModel: update })}\n`);
+    });
+    status("");
+    await writer.close();
+  })();
+  return new Response(readable);
+}

@@ -1,12 +1,11 @@
-import A2uiView from "./components/A2uiClient";
-import { gridMessages, type CuratorPlace } from "@/lib/a2ui/fixtureMessages";
-import korean from "@/fixtures/curator/korean-midtown.json";
+import SearchPanel from "./components/SearchPanel";
 
+// Server component: the shell is pre-rendered. The search and the A2UI surface run in the browser.
 export default function Home() {
-  const messages = gridMessages("Korean in Midtown", korean as CuratorPlace[]);
   return (
-    <main className="mx-auto max-w-3xl p-8">
-      <A2uiView messages={messages} />
+    <main className="mx-auto flex max-w-3xl flex-col gap-6 p-8">
+      <h1 className="text-2xl font-semibold">Restaurant Finder</h1>
+      <SearchPanel />
     </main>
   );
 }
