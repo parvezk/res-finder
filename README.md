@@ -31,6 +31,23 @@ curator finishes ──▶ one updateDataModel per card: /items/0/dishes, /items
 
 ```
 
+## A catalog of Custom components
+
+```text
+
+catalog.ts        the contract: name + schema         (server and browser)
+RestaurantCard    the React drawing of that contract  (browser only)
+system prompt     tells Claude the component exists and when to use hero or compact
+Claude            sends {"component":"RestaurantCard", ...} and sets "variant" per restaurant
+```
+
+## CompareTable and dish notes
+
+```text
+second component  ──▶ Claude now has a real choice: cards or a table
+dishes            ──▶ from names to { name, why }, so the popup shows the curator's reason
+```
+
 ## Setup
 
 Run the development server:

@@ -5,12 +5,13 @@ import { searchRestaurants } from "@/lib/search/places";
 import { SYSTEM_PROMPT } from "@/lib/a2ui/systemPrompt";
 import { createChecker } from "@/lib/a2ui/checker";
 import { dishCurator } from "@/lib/curator/dish-curator-agent";
+import type { Dish } from "@/lib/a2ui/catalog";
 
 export const maxDuration = 120;
 
 export async function POST(req: Request) {
   const { query } = (await req.json()) as { query: string };
-  let dishes: Promise<string[]> = Promise.resolve([]);
+  let dishes: Promise<Dish[][]> = Promise.resolve([]);
 
   // Everything the browser receives goes through write(). A status is one extra JSON line.
   const encoder = new TextEncoder();
@@ -36,7 +37,11 @@ export async function POST(req: Request) {
         }),
         execute: async ({ query, limit }) => {
           status("Searching Google Places…");
-          const found = await searchRestaurants(query, limit);
+          // If Places fails, Claude gets an empty list and says so, instead of the request crashing.
+          const found = await searchRestaurants(query, limit).catch((error) => {
+            console.error("places", error);
+            return [];
+          });
           status(`Found ${found.length} places. Claude is composing the UI…`);
           // Start the curator now. It works while Claude writes the grid.
           dishes = dishCurator(found).catch((error) => (console.error("curator", error), []));

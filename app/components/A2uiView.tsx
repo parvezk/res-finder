@@ -10,7 +10,10 @@ import {
   MarkdownComponentContext,
   type ReactCatalogComponent,
 } from "@a2ui/react/v0_9";
-import { basicCatalog } from "@a2ui/web_core/v0_9/basic_catalog";
+// import { basicCatalog } from "@a2ui/web_core/v0_9/basic_catalog";
+import { buildCatalog } from "@/lib/a2ui/catalog";
+import { RestaurantCard } from "./RestaurantCard";
+import { CompareTable } from "./CompareTable";
 import { MessageProcessor, type A2uiMessage, type SurfaceModel } from "@a2ui/web_core/v0_9";
 
 // The basic catalog's Text is Markdown. The renderer ships without a Markdown engine.
@@ -22,8 +25,9 @@ export default function A2uiView({ messages }: { messages: A2uiMessage[] }) {
   // One processor per view: it holds every surface's components and data.
   const processor = useMemo(
     () =>
-      new MessageProcessor<ReactCatalogComponent>([basicCatalog], (action) =>
-        console.log("action", action),
+      new MessageProcessor<ReactCatalogComponent>(
+        [buildCatalog([RestaurantCard, CompareTable])],
+        (action) => console.log("action", action),
       ),
     [],
   );

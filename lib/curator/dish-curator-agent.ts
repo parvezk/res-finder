@@ -1,13 +1,14 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { Restaurant } from "@/lib/search/places";
+import type { Dish } from "@/lib/a2ui/catalog";
 
 const client = new Anthropic();
 const AGENT_ID = "agent_01P3HRuADRueTzUiGaigPqKw";
 const ENVIRONMENT_ID = "env_01AxJNC5ECB5TkJTj84dNqqY";
 
 // Asks the Dish Curator (Claude Managed Agent) about every restaurant in one session.
-// Returns one display string per restaurant, in the same order.
-export async function dishCurator(restaurants: Restaurant[]): Promise<string[]> {
+// Returns the signature dish names for each restaurant, in the same order.
+export async function dishCurator(restaurants: Restaurant[]): Promise<Dish[][]> {
   const session = await client.beta.sessions.create({
     agent: { type: "agent", id: AGENT_ID },
     environment_id: ENVIRONMENT_ID,
@@ -29,9 +30,9 @@ export async function dishCurator(restaurants: Restaurant[]): Promise<string[]> 
   }
 
   const curated = JSON.parse(reply.slice(reply.indexOf("["), reply.lastIndexOf("]") + 1)) as {
-    signatureDishes: { name: string }[];
+    signatureDishes: Dish[];
   }[];
-  return curated.map(
-    (place) => "Try: " + place.signatureDishes.map((dish) => dish.name).join(", "),
+  return curated.map((place) =>
+    place.signatureDishes.map(({ name, why, imageUrl }) => ({ name, why, imageUrl })),
   );
 }
