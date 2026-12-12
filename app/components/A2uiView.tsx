@@ -14,6 +14,8 @@ import {
 import { buildCatalog } from "@/lib/a2ui/catalog";
 import { RestaurantCard } from "./RestaurantCard";
 import { CompareTable } from "./CompareTable";
+import { PhotoMosaic } from "./PhotoMosaic";
+import { GuidePanel } from "./GuidePanel";
 import { MessageProcessor, type A2uiMessage, type SurfaceModel } from "@a2ui/web_core/v0_9";
 
 // The basic catalog's Text is Markdown. The renderer ships without a Markdown engine.
@@ -26,7 +28,7 @@ export default function A2uiView({ messages }: { messages: A2uiMessage[] }) {
   const processor = useMemo(
     () =>
       new MessageProcessor<ReactCatalogComponent>(
-        [buildCatalog([RestaurantCard, CompareTable])],
+        [buildCatalog([RestaurantCard, CompareTable, PhotoMosaic, GuidePanel])],
         (action) => console.log("action", action),
       ),
     [],

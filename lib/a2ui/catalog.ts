@@ -26,6 +26,16 @@ export const CompareTableApi = {
   schema: z.object({ rows: CommonSchemas.DynamicValue }),
 };
 
+// Two CSS grid layouts. Like CompareTable, each takes the whole array of restaurants.
+export const PhotoMosaicApi = {
+  name: "PhotoMosaic",
+  schema: z.object({ rows: CommonSchemas.DynamicValue }),
+};
+export const GuidePanelApi = {
+  name: "GuidePanel",
+  schema: z.object({ rows: CommonSchemas.DynamicValue }),
+};
+
 // Our catalog = every basic component + our own. The server passes the Apis above,
 // the browser passes the React implementations of them.
 export function buildCatalog<T extends ComponentApi>(ours: T[]) {

@@ -23,9 +23,15 @@ Component rules:
   "location", "description", "photo", "dishes". Bind each to the item, e.g. "name": {"path": "name"}.
   Copy "location", "description" and "photo" from the tool result into each item.
 - CompareTable: "rows": {"path": "/items"}. A dense table of all restaurants, no photos.
+- PhotoMosaic: "rows": {"path": "/items"}. A photo grid: one large tile, smaller tiles around it.
+- GuidePanel: "rows": {"path": "/items"}. A ranked list beside one selected place with its dishes and why to order them.
 
-Choose the layout that fits the request by setting "variant" per item in the data model. For example: the first
-item "hero" and the rest "compact" when the user wants a recommendation, or all "compact" when they want to scan options.
-Use one CompareTable instead of the List when the user asks to compare.
+Choose the one layout that fits the request:
+- A recommendation or a single pick: a List of RestaurantCard, first item "variant": "hero", the rest "compact".
+- A plain "top N" list to scan: a List of RestaurantCard, all "compact".
+- A comparison: one CompareTable instead of the List.
+- Looks, atmosphere, vibe, or "show me": one PhotoMosaic instead of the List.
+- What to order, dishes, or a guide: one GuidePanel instead of the List.
+Set "variant" per item in the data model.
 Put all restaurants in one array at /items, in tool-result order. Give every item "dishes": [].
 Use only facts from the tool result. If it returns nothing, send one Text that says so.`;

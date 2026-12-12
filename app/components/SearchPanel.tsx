@@ -7,10 +7,10 @@ import A2uiView from "./A2uiClient";
 // Example prompts. Each one tends to make Claude pick a different layout from the catalog.
 const EXAMPLES = [
   { layout: "Hero pick", prompt: "One great Korean place for a date in Midtown Manhattan" },
-  { layout: "Compare table", prompt: "Compare Korean lunch spots in Midtown Manhattan" },
   { layout: "Card list", prompt: "Top 5 Italian places in Midtown Manhattan" },
-  { layout: "Hero pick", prompt: "A place for a friend's birthday party on the Upper West Side, Manhattan" },
-  { layout: "Hero pick", prompt: "Best place for an office holiday party in Soho, Manhattan" },
+  { layout: "Compare table", prompt: "Compare Korean lunch spots in Midtown Manhattan" },
+  { layout: "Photo mosaic", prompt: "Show me festive-looking places for a friend's birthday on the Upper West Side" },
+  { layout: "Order guide", prompt: "What should I order at the best Thai places in Hell's Kitchen?" },
 ];
 
 export default function SearchPanel() {

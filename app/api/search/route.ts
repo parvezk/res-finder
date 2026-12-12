@@ -7,7 +7,8 @@ import { createChecker } from "@/lib/a2ui/checker";
 import { dishCurator } from "@/lib/curator/dish-curator-agent";
 import type { Dish } from "@/lib/a2ui/catalog";
 
-export const maxDuration = 120;
+// The Dish Curator can take well over a minute. 300 is the most Vercel allows here.
+export const maxDuration = 300;
 
 export async function POST(req: Request) {
   const { query } = (await req.json()) as { query: string };
