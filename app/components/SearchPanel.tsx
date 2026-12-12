@@ -4,8 +4,17 @@ import { useState, type FormEvent } from "react";
 import type { A2uiMessage } from "@a2ui/web_core/v0_9";
 import A2uiView from "./A2uiClient";
 
+// Example prompts. Each one tends to make Claude pick a different layout from the catalog.
+const EXAMPLES = [
+  { layout: "Hero pick", prompt: "One great Korean place for a date in Midtown Manhattan" },
+  { layout: "Compare table", prompt: "Compare Korean lunch spots in Midtown Manhattan" },
+  { layout: "Card list", prompt: "Top 5 Italian places in Midtown Manhattan" },
+  { layout: "Hero pick", prompt: "A place for a friend's birthday party on the Upper West Side, Manhattan" },
+  { layout: "Hero pick", prompt: "Best place for an office holiday party in Soho, Manhattan" },
+];
+
 export default function SearchPanel() {
-  const [query, setQuery] = useState("top 5 Korean places in Midtown Manhattan");
+  const [query, setQuery] = useState("");
   const [messages, setMessages] = useState<A2uiMessage[]>([]);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [note, setNote] = useState(""); // one line that says what is happening now
@@ -57,22 +66,46 @@ export default function SearchPanel() {
 
   return (
     <section className="flex flex-col gap-6">
-      <form onSubmit={onSubmit} className="flex gap-2">
-        <input
+      <form onSubmit={onSubmit} className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <textarea
           id="query"
+          rows={3}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="flex-1 rounded border px-3 py-2"
-          placeholder="What are you hungry for?"
+          // Enter sends, Shift+Enter makes a new line.
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              e.currentTarget.form?.requestSubmit();
+            }
+          }}
+          className="w-full resize-none text-lg text-gray-900 outline-none placeholder:text-gray-400"
+          placeholder="What are you hungry for? Name a cuisine, a neighborhood, an occasion…"
         />
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="rounded bg-black px-4 py-2 text-white disabled:opacity-50"
-        >
-          {status === "loading" ? "Searching…" : "Search"}
-        </button>
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-gray-400">Enter to search · Shift+Enter for a new line</span>
+          <button
+            type="submit"
+            disabled={status === "loading" || !query.trim()}
+            className="rounded-full bg-emerald-700 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
+          >
+            {status === "loading" ? "Searching…" : "Search"}
+          </button>
+        </div>
       </form>
+      <div className="flex flex-wrap gap-2">
+        {EXAMPLES.map((example) => (
+          <button
+            key={example.prompt}
+            type="button"
+            onClick={() => setQuery(example.prompt)}
+            className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-left text-sm text-gray-700 hover:border-emerald-700 hover:text-emerald-800"
+          >
+            <span className="mr-2 text-xs font-medium uppercase tracking-wide text-emerald-700">{example.layout}</span>
+            {example.prompt}
+          </button>
+        ))}
+      </div>
       {status === "error" && (
         <p className="text-red-600">Something went wrong. Check the terminal.</p>
       )}
