@@ -17,7 +17,16 @@ export async function dishCurator(restaurants: Restaurant[]): Promise<Dish[][]> 
   const stream = await client.beta.sessions.events.stream(session.id);
   const places = restaurants.map(({ name, address }) => ({ name, address }));
   await client.beta.sessions.events.send(session.id, {
-    events: [{ type: "user.message", content: [{ type: "text", text: JSON.stringify(places) }] }],
+    events: [
+      {
+        type: "user.message",
+        content: [
+          { type: "text", text: JSON.stringify(places) },
+          // Image lookups made the curator too slow. Remove this line to get them back.
+          { type: "text", text: "Do not look for dish images. Set every imageUrl to null." },
+        ],
+      },
+    ],
   });
 
   let reply = "";
